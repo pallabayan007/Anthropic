@@ -1,0 +1,32 @@
+# Agent configuration for the Claude loop-engineering assistant
+
+[agent]
+name = "claude-loop-engineering-agent"
+description = "Agent config enabling loop engineering and tooling for the Claude assistant."
+model = "claude-opus-5"
+loop_engineering = true
+entrypoint = "main.py"
+
+[auth]
+# Environment variable the runtime should provide for Anthropic authentication.
+env_var = "ANTHROPIC_API_KEY"
+# Options: "api_key", "auth_token"
+auth_type = "api_key"
+
+[tools]
+# List of tool names available to the agent (should match TOOL_SCHEMAS names)
+tools = ["calculator", "get_current_time", "read_file"]
+schemas_module = "claude_app.tools"
+
+[testing]
+tests_path = "claude_app/tests"
+run_command = "python -m unittest discover -s claude_app/tests -p 'test_*.py'"
+
+[logging]
+level = "info"
+
+[notes]
+# Quick instructions for running the project:
+# 1) Export the Anthropic API key: export ANTHROPIC_API_KEY="sk-..."
+# 2) From project root: python main.py
+# 3) Run tests: python -m unittest discover -s claude_app/tests -p 'test_*.py'
